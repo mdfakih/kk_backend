@@ -1,0 +1,5 @@
+# Used when deploying from this folder with the Vercel CLI.
+.env*
+.data
+coverage
+tests
