@@ -27,11 +27,11 @@ Only one process can open that folder, so stop `dev` before running `db:migrate`
 | `npm run db:migrate` / `npm run db:seed` | Prepare the database named by `DATABASE_URL` |
 | `npm run staff:password` | Give the account `STAFF_EMAIL` the password `STAFF_PASSWORD`; ends its open sessions |
 
-## Deploying (Vercel + any Postgres)
+## Deploying (Render + any Postgres)
 
-Step by step in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Run `npm run db:migrate` after an update that
-adds a file to `drizzle/`, before the new code serves requests. `src/index.ts` is the serverless entry; `vercel.json` puts it
-in Singapore, next to the database.
+Step by step in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). Any host that runs `npm ci` and `npm start` works.
+Run `npm run db:migrate` after an update that adds a file to `drizzle/`, before the new code serves requests.
+`src/index.ts` and `vercel.json` are for running it on Vercel instead.
 
 Outside Vercel, the client address comes from `x-client-ip` sent with the secret, else the socket.
 

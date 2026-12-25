@@ -3,3 +3,6 @@
 .data
 coverage
 tests
+.github
+.memsearch
+*.tsbuildinfo
