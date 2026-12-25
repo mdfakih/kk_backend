@@ -7,14 +7,13 @@ Limits below were read from the providers' documentation on 26 December 2026.
 
 - Accounts at Neon, Render and Vercel. Render and Vercel need access to
   [kk_backend](https://github.com/mdfakih/kk_backend) and [kk_frontend](https://github.com/mdfakih/kk_frontend).
-- Three secrets. Make each one with this command and keep them in a password manager:
+- Two secrets. Make each one with this command and keep them in a password manager:
 
   ```
   node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
   ```
 
-  You need `JWT_SECRET`, `PROXY_SECRET` and `PREVIEW_PASSCODE`. A passcode people can
-  type is fine if it is random, for example four unrelated words.
+  You need `JWT_SECRET` and `PROXY_SECRET`.
 
 ## 1. Database (Neon)
 
@@ -79,7 +78,6 @@ answer `FORBIDDEN`: only the website may use the API.
    | `PROXY_SECRET` | same as in the API |
    | `NEXT_PUBLIC_SITE_URL` | `https://<site-project>.vercel.app` |
    | `NEXT_PUBLIC_PREVIEW` | `true`, keeps search engines out |
-   | `PREVIEW_PASSCODE` | your passcode |
 
 3. Deploy. After changing a variable, redeploy: it does not apply to a running version.
 4. Firewall, Configure, New Rule: path starts with `/api/`, action Rate Limit, 100 requests in 60
@@ -92,10 +90,11 @@ the limits per visitor rely on them.
 
 ## 5. Try it
 
-Open the site in a private window: it asks for the passcode. Book an appointment, find it in `/staff`,
+Book an appointment, find it in `/staff`,
 confirm it, then cancel it under "Change or cancel a booking". Print QR posters only when the address is
-final: a printed code always leads to the address it was made for. Send the link and the passcode to the
-director separately.
+final: a printed code always leads to the address it was made for.
+
+Anyone with the link can open the site and book, so look at `/staff` for bookings by real patients.
 
 ## What the free plans mean
 
@@ -124,5 +123,5 @@ Before the first real patient books:
    protection law.
 5. Access to hosting logs only for people who may see patient data.
 6. A fresh database without the trial data.
-7. `NEXT_PUBLIC_PREVIEW=false`, no `PREVIEW_PASSCODE`, `NEXT_PUBLIC_SITE_URL` set to the real domain,
+7. `NEXT_PUBLIC_PREVIEW=false` and `NEXT_PUBLIC_SITE_URL` set to the real domain,
    redeploy, then move the domain. Links to the old pages are redirected.
